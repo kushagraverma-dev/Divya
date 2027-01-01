@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="hi-Latn">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy New Year 2027</title>
+  <meta
+    content="A New Year 2027 greeting page in Hinglish. Tap a gift box to see fireworks, flip through photo cards, and answer a playful question with a runaway No button. Deep plum night sky with gold and pink.">
+  <link href="https://fonts.googleapis.com/css2?family=Playball&family=Kalam&family=Mukta:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #2a0f3a;
+      --text: #fff4e6;
+      --gold: #ffc857;
+      --pink: #ff5d8f;
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%
+    }
+
+    body {
+      background: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent) 0 0/130px 170px, radial-gradient(1px 1px at 70px 90px, #ffd, transparent) 0 0/90px 110px, linear-gradient(#0d0826, var(--bg) 60%, #5a1747);
+      color: var(--text);
+      font: 18px/1.5 Mukta, sans-serif;
+      text-align: center;
+      overflow: hidden
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none
+    }
+
+    section {
+      display: none;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      position: relative
+    }
+
+    section.on {
+      display: flex
+    }
+
+    h1 {
+      font: 400 clamp(38px, 11vw, 64px)/1.2 Playball, Kalam, cursive;
+      color: var(--gold);
+      margin: 0;
+      text-shadow: 0 0 18px #ffb02e99, 0 0 40px #ff5d8f88
+    }
+
+    p {
+      margin: 0;
+      max-width: 32ch
+    }
+
+    button {
+      font: 700 18px Mukta, sans-serif;
+      border: 0;
+      border-radius: 40px;
+      padding: 12px 28px;
+      box-shadow: 0 0 22px #ff5d8f99;
+      background: var(--pink);
+      color: #2a0f3a;
+      cursor: pointer
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px
+    }
+
+    #gift {
+      background: none;
+      box-shadow: none;
+      filter: drop-shadow(0 0 24px #ffc857);
+      font-size: 130px;
+      padding: 0;
+      animation: wiggle 1.6s infinite
+    }
+
+    @keyframes wiggle {
+
+      0%,
+      70%,
+      100% {
+        transform: rotate(0)
+      }
+
+      76% {
+        transform: rotate(-9deg)
+      }
+
+      88% {
+        transform: rotate(9deg)
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      #gift {
+        animation: none
+      }
+    }
+
+    figure {
+      margin: 0;
+      width: min(270px, 75vw);
+      background: #fff4e6;
+      color: #2a0f3a;
+      padding: 12px 12px 8px;
+      transform: rotate(-3deg);
+      box-shadow: 0 14px 30px #0007
+    }
+
+    #pic {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      font-size: 90px;
+      background: #ffd1dc;
+      position: relative
+    }
+
+    #pic img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    figcaption {
+      font: 22px Playball, Kalam, cursive;
+      padding-top: 6px
+    }
+
+    #no {
+      background: var(--gold);
+      position: relative
+    }
+
+    /* Romantic chat experience */
+    #s6 {
+      gap: 14px;
+      justify-content: center
+    }
+
+    .chat-wrap {
+      width: min(440px, 92vw);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 14px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid #ffffff24;
+      border-radius: 26px;
+      box-shadow: 0 18px 50px #0005;
+      backdrop-filter: blur(10px)
+    }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ffffff20;
+      padding-bottom: 12px
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ff9db8, #ffc857);
+      font-size: 22px
+    }
+
+    .chat-head strong {
+      display: block;
+      font-size: 15px
+    }
+
+    .chat-head small {
+      color: #f7c6d5;
+      font-size: 12px
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 11px 15px;
+      border-radius: 18px;
+      font-size: 16px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: pop .45s ease forwards;
+      box-shadow: 0 5px 15px #0002
+    }
+
+    .bubble.her {
+      align-self: flex-start;
+      background: #fff1f5;
+      color: #54223a;
+      border-bottom-left-radius: 5px
+    }
+
+    .bubble.me {
+      align-self: flex-end;
+      background: #a92d60;
+      color: white;
+      border-bottom-right-radius: 5px
+    }
+
+    .bubble small {
+      display: block;
+      text-align: right;
+      font-size: 10px;
+      opacity: .7;
+      margin-top: 4px
+    }
+
+    @keyframes pop {
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .chat-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4px
+    }
+
+    .chat-actions button {
+      font-size: 15px;
+      padding: 10px 18px
+    }
+
+    #typing {
+      font-size: 12px;
+      color: #ffd3df;
+      min-height: 18px
+    }
+
+    #s4 .final-card {
+      max-width: 430px;
+      padding: 25px 22px;
+      border: 1px solid #ffc85766;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #ffffff12, #ff5d8f12);
+      box-shadow: 0 15px 45px #0004
+    }
+
+    #s4 .signature {
+      font: 26px Playball, cursive;
+      color: var(--gold);
+      margin-top: 12px
+    }
+
+    #rose {
+      width: 190px;
+      height: 280px;
+      overflow: visible
+    }
+
+    #rose .p {
+      transform-origin: 100px 85px;
+      transform: scale(.35);
+      transition: transform 1.4s cubic-bezier(.3, 1.4, .5, 1)
+    }
+
+    #rose.open .p {
+      transform: scale(1)
+    }
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      width: 16px;
+      height: 20px;
+      background: #e0244f;
+      border-radius: 80% 0 80% 50%;
+      pointer-events: none;
+      animation: fall linear forwards
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate(60px, 110vh) rotate(540deg)
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .petal {
+        display: none
+      }
+    }
+
+    #s1 {
+      cursor: pointer
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="c"></canvas>
+  <section class="on" id="s1">
+    <h1>मेरी स्वीटहार्ट दिव्या के लिए</h1>
+    <button id="gift" aria-label="गिफ़्ट खोलो">🎁</button>
+    <p>कहीं भी टैप करो</p>
+  </section>
+  <section id="s5">
+    <p id="rt">मेरी स्वीटहार्ट दिव्या , मैंने तुम्हें आज तक आपको गुलाब नहीं दिया…</p>
+    <svg id="rose" viewBox="0 0 200 300" role="img" aria-label="Laal gulab">
+      <path d="M100 110Q92 200 104 295" stroke="#4f9d55" stroke-width="7" fill="none" stroke-linecap="round" />
+      <path d="M98 210Q40 205 35 165Q85 165 98 210M100 240Q155 235 170 195Q115 195 100 240" fill="#4f9d55" />
+      <g class="p">
+        <circle cx="100" cy="85" r="62" fill="#b3123f" />
+        <path d="M40 75Q45 160 100 148Q158 160 160 75Q135 125 100 105Q65 125 40 75" fill="#e0244f" />
+        <path d="M62 60Q65 125 100 120Q140 122 138 55Q122 90 100 70Q80 92 62 60" fill="#f23a63" />
+        <path d="M80 62Q78 35 108 37Q132 45 118 70Q108 85 92 75Q86 60 104 55Q114 60 106 66" stroke="#ff8fa8"
+          stroke-width="5" fill="none" stroke-linecap="round" />
+      </g>
+    </svg>
+    <button id="take">यह आपके लिए है गुलाब ले लो</button>
+  </section>
+
+  <!-- यहाँ तीनों फोटो अलग-अलग img टैग से लगी हैं -->
+  <section id="s2">
+    <h1>नया साल मुबारक, मेरी स्वीटहार्ट दिव्या </h1>
+    <figure>
+      <div id="pic">
+        <img src="images/1.jpeg" alt="हमारी पहली मुलाक़ात" class="memory-img" data-caption="हमारी पहली मुलाक़ात" style="display:none">
+        <img src="images/2.jpeg" alt="आपकी प्यारी मुस्कान" class="memory-img" data-caption="आपकी प्यारी मुस्कान">
+        <img src="images/3.jpeg" alt="हम दोनों, हमेशा" class="memory-img" data-caption="हम दोनों, साथ में" style="display:none">
+      </div>
+      <figcaption id="cap">आपकी प्यारी मुस्कान</figcaption>
+    </figure>
+    <button id="next">अगली याद</button>
+  </section>
+
+  <section id="s6">
+    <h1>थोड़ी सी दिल की बात…</h1>
+    <div class="chat-wrap">
+      <div class="chat-head">
+        <div class="avatar">💗</div>
+        <div><strong>Divya ❤️</strong><small>एक छोटी सी love story</small></div>
+      </div>
+      <div id="chatlines" aria-live="polite"></div>
+      <div id="typing"></div>
+      <div class="chat-actions"><button id="chatnext">अगला मैसेज 💌</button></div>
+    </div>
+    <p style="font-size:13px;color:#f7c6d5">हर मैसेज दिल से लिखा है…</p>
+  </section>
+  <section id="s3">
+    <h1>एक सवाल है…</h1>
+    <p>क्या तुम हर नया साल मेरे साथ मनाओगी?</p>
+    <div><button id="yes">हाँ</button> <button id="no">नहीं</button></div>
+  </section>
+  <section id="s4">
+    <div class="final-card">
+      <h1>I love you ❤️</h1>
+      <p> मेरी स्वीटहार्ट दिव्या, तुम मेरी सबसे प्यारी खुशी हो। ये साल और हर साल, बस आपके साथ।</p>
+      <p class="signature">आपका, कुशाग्र 💍</p>
+      <p style="font-size:13px;margin-top:18px;color:#ffd3df">2027 से… हर साल, आपके नाम।</p>
+    </div>
+  </section>
+
+  <script>
+    const SRC = document.documentElement.outerHTML;
+    const $ = id => document.getElementById(id);
+    const show = id => { document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id)) };
+    const c = $('c'), x = c.getContext('2d'); let dots = [];
+    let rockets = [];
+    const fit = () => { c.width = innerWidth; c.height = innerHeight }; fit(); addEventListener('resize', fit);
+    const hues = [45, 340, 190, 120, 280, 15];
+    function launch() { rockets.push({ x: c.width * (.15 + Math.random() * .7), y: c.height, ty: c.height * (.1 + Math.random() * .35), h: hues[Math.random() * hues.length | 0] }) }
+    function burst() { for (let i = 0; i < 6; i++)setTimeout(launch, i * 350) }
+    function boom(r) { const big = 2.5 + Math.random() * 2.5; for (let i = 0; i < 90; i++) { const t = Math.random() * 6.28, v = i < 65 ? big * (.85 + Math.random() * .2) : Math.random() * big * .6; dots.push({ x: r.x, y: r.y, vx: Math.cos(t) * v, vy: Math.sin(t) * v, l: 60 + Math.random() * 40, h: r.h }) } }
+    function line(a, b, d, e, col, w) { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(a, b); x.lineTo(d, e); x.stroke() }
+    (function draw() {
+      x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'lighter';
+      rockets = rockets.filter(r => { const y = r.y; r.y -= Math.max(4, (r.y - r.ty) * .05); line(r.x, y + 8, r.x, r.y, '#ffe9b0', 2.5); if (r.y <= r.ty + 12) { boom(r); return false } return true });
+      dots = dots.filter(d => d.l-- > 0);
+      for (const d of dots) {
+        const a = d.x, b = d.y; d.vx *= .965; d.vy = d.vy * .965 + .05; d.x += d.vx; d.y += d.vy;
+        const al = d.l < 25 ? d.l / 25 * (Math.random() > .4 ? 1 : .2) : 1; line(a, b, d.x, d.y, `hsla(${d.h},100%,${d.l > 70 ? 85 : 62}%,${al})`, 2.2)
+      }
+      requestAnimationFrame(draw)
+    })();
+    setInterval(() => { if (!document.hidden) launch() }, 1800); launch();
+
+    // तीनों इमेज टैग को ऑटोमैटिक एक-एक करके दिखाने का लॉजिक
+    let n = 0;
+    const memoryImgs = document.querySelectorAll('.memory-img');
+    function showMemory(index) {
+      memoryImgs.forEach((img, i) => {
+        img.style.display = (i === index) ? 'block' : 'none';
+      });
+      $('cap').textContent = memoryImgs[index].dataset.caption || '';
+    }
+    showMemory(0);
+
+    function petals() { for (let i = 0; i < 30; i++) { const d = document.createElement('div'); d.className = 'petal'; d.style.left = Math.random() * 100 + 'vw'; d.style.animationDuration = 3 + Math.random() * 3 + 's'; d.style.animationDelay = Math.random() * 1.5 + 's'; document.body.append(d); setTimeout(() => d.remove(), 8000) } }
+    $('s1').onclick = () => { show('s5'); burst(); setTimeout(() => $('rose').classList.add('open'), 300) };
+    let taken = false;
+    $('take').onclick = () => { if (taken) { show('s2'); return } taken = true; petals(); $('rt').textContent = 'ये मेरा पहला गुलाब, सिर्फ़ मेरी स्वीटहार्ट, आपके लिए 🌹'; $('take').textContent = 'हमारी यादें देखो' };
+    $('next').onclick = () => {
+      if (++n < memoryImgs.length) showMemory(n);
+      else {
+        show('s6');
+        chatIndex = 0;
+        $('chatlines').innerHTML = '';
+        $('chatnext').textContent = 'अगला मैसेज 💌';
+      }
+    };
+
+    const chatMessages = [
+      ['her', 'सुनो… एक बात पूछूँ?'],
+      ['me', 'हाँ, बोलो ना 😊'],
+      ['her', 'इस नए साल में आपकी कोई wish है?'],
+      ['me', 'बस इतनी सी… आपकी मुस्कान कभी कम ना हो ❤️'],
+      ['her', 'और हमारे बारे में?'],
+      ['me', 'हर साल, हर छोटी-बड़ी खुशी… आपके साथ। 💍']
+    ];
+    let chatIndex = 0;
+    $('chatnext').onclick = () => {
+      if (chatIndex < chatMessages.length) {
+        const [who, msg] = chatMessages[chatIndex++];
+        $('typing').textContent = '';
+        const b = document.createElement('div');
+        b.className = 'bubble ' + who;
+        b.textContent = msg;
+        const time = document.createElement('small');
+        time.textContent = 'अभी';
+        b.append(time);
+        $('chatlines').append(b);
+        if (chatIndex === chatMessages.length) $('chatnext').textContent = 'अब एक सवाल… ❤️';
+      } else show('s3');
+    };
+
+    function run(e) { e.preventDefault(); const r = () => Math.random() * 2 - 1; $('no').style.transform = `translate(${r() * 90}px,${40 + r() * 90}px)` }
+    ['pointerenter', 'pointerdown', 'click'].forEach(ev => $('no').addEventListener(ev, run));
+    $('yes').onclick = () => { show('s4'); petals(); burst(); setInterval(burst, 1500) };
+  </script>
+</body>
+
+</html>
